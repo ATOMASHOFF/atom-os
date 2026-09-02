@@ -10,5 +10,8 @@ healthcheckTimeout = 300
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 3
 
+# ── Build & runtime environment ─────────────────────────────────────
+# IMPORTANT: nixpacks selects the Node version from NODE_VERSION or
+# package.json "engines.node" — the old `node = "20"` key did nothing.
 [env]
-node = "20"
+NODE_VERSION = "20"

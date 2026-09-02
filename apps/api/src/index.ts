@@ -46,6 +46,9 @@ function getAllowedOrigins(): string[] {
     normalizeOrigin(process.env.FRONTEND_URL ?? 'http://localhost:5173'),
     'http://localhost:5173',
     'http://localhost:3000',
+    // Production Vercel frontend — the API must accept it even if
+    // FRONTEND_URL is not set in the deployment env.
+    'https://atom-os-web.vercel.app',
   ];
 
   return Array.from(new Set([...fromList, ...defaults]));

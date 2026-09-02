@@ -2,7 +2,7 @@
 
 ## Base URL
 - Dev: `http://localhost:4000`
-- Prod: `https://atom-os-api.railway.app`
+- Prod: `https://atom-osapi-production.up.railway.app`
 
 ## Auth Headers
 All protected routes require:

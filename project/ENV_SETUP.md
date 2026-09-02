@@ -63,7 +63,7 @@ VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ### Vercel Production Variables
 | Key | Value |
 |---|---|
-| VITE_API_URL | https://your-api.railway.app |
+| VITE_API_URL | https://atom-osapi-production.up.railway.app |
 | VITE_SUPABASE_URL | https://xxx.supabase.co |
 | VITE_SUPABASE_ANON_KEY | eyJ... |
 

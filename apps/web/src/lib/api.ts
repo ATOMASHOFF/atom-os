@@ -2,16 +2,18 @@
 // Typed API client. Uses stored JWT for every request.
 /// <reference types="vite/client" />
 
-// Auto-detect API host for local network access
-let API_BASE = import.meta.env.VITE_API_URL;
+// Auto-detect API host.
+// Priority: VITE_API_URL (set from the Vercel "api-url" env var) → localhost for local dev.
+// NOTE: do NOT fall back to `http://${hostname}:4000` in production — the API lives on
+// its own host (Railway), not on the web app's domain.
+let API_BASE = import.meta.env.VITE_API_URL || '';
 if (!API_BASE) {
   const currentHost = window.location.hostname;
-  // When accessing from another device on local network, use same host for API
-  API_BASE = currentHost === 'localhost'
-    ? 'http://localhost:4000'
-    : `http://${currentHost}:4000`;
+  if (currentHost === 'localhost' || currentHost === '127.0.0.1') {
+    API_BASE = 'http://localhost:4000';
+  }
 }
-const API_URL = API_BASE.replace(/\/+$/, '');
+const API_URL = API_BASE ? API_BASE.replace(/\/+$/, '') : '';
 
 function getToken(): string | null { return localStorage.getItem('atom_token'); }
 export function setToken(token: string): void { localStorage.setItem('atom_token', token); }
@@ -30,6 +32,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     ...(options.headers as Record<string, string>),
   };
   if (token) headers['Authorization'] = `Bearer ${token}`;
+
+  if (!API_URL) {
+    throw new ApiError(
+      'API URL is not configured. Set VITE_API_URL (Vercel env "api-url") to your Railway API domain.',
+      0,
+      'API_URL_NOT_CONFIGURED'
+    );
+  }
 
   let res;
   try {
