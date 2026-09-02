@@ -1,7 +1,11 @@
 # railway.toml — Atom OS API deployment config
 [build]
 builder = "nixpacks"
-buildCommand = "npm install && cd packages/shared && npm run build && cd ../../apps/api && npm run build"
+# nixpacks on Railway ALREADY runs its own install step (npm ci) before the
+# buildCommand. Running `npm install` again here re-installs over it and fails
+# with `npm error enoent` on workspace node_modules. So build ONLY, using npm
+# workspace commands resolved from the repo root (matches the Dockerfile).
+buildCommand = "npm run build:shared && npm run build:api"
 
 [deploy]
 startCommand = "node apps/api/dist/index.js"
